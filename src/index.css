@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-block: "Syne", "Archivo Black", "Oswald", sans-serif;
+  --font-tech: "Space Grotesk", "Chakra Petch", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+
+  --color-jae-paper: #F2F5F8;
+  --color-jae-paper-dark: #E0E5EE;
+  --color-jae-ink: #022B3A;
+  --color-jae-steel: #839BB0;
+  --color-jae-lavender: #A7B1C5;
+  --color-jae-line: #CBD4E1;
+  --color-jae-accent: #022B3A;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+body {
+  background-color: #0B131A;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #022B3A;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Strict A4 Page Container (210mm x 297mm) */
+.a4-page {
+  width: 210mm;
+  height: 297mm;
+  max-height: 297mm;
+  background-color: #F2F5F8;
+  position: relative;
+  margin: 0 auto 40px auto;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Enormous Heavy Block Industrial Display Title */
+.hero-block-title {
+  font-family: 'Syne', 'Archivo Black', 'Oswald', sans-serif;
+  font-size: 94px;
+  line-height: 0.88;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: #022B3A;
+}
+
+/* Photo Frame Hover & Overlay */
+.hero-photo-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #E0E5EE;
+}
+
+body.edit-mode .hero-photo-container:hover .photo-hover-overlay {
+  opacity: 1;
+}
+
+body.edit-mode [contenteditable="true"]:hover {
+  outline: 1.5px dashed #839BB0 !important;
+  outline-offset: 2px;
+}
+
+body.edit-mode [contenteditable="true"]:focus {
+  outline: 2px solid #022B3A !important;
+  outline-offset: 2px;
+  background-color: rgba(2, 43, 58, 0.05);
+  border-radius: 2px;
+}
+
+body.preview-mode .editor-ui-element,
+body.preview-mode .photo-hover-overlay {
+  display: none !important;
+}
+
+body.preview-mode [contenteditable] {
+  outline: none !important;
+  cursor: default !important;
+}
+
+@page {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+  .editor-ui-element, .no-print {
+    display: none !important;
+  }
+  .a4-page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    max-height: 297mm !important;
+    overflow: hidden !important;
+    background-color: #F2F5F8 !important;
+  }
+}
+
+body.exporting .editor-ui-element,
+body.exporting .no-print {
+  display: none !important;
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "JAE'S SOURCING — Capa de Catálogo",
+  "description": "Gerador e editor de capa do catálogo de suprimentos industriais em formato A4",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
